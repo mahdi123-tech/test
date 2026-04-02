@@ -1,102 +1,84 @@
-# 🔥 GitHub Actions and CML for Machine Learning - Churn Prediction Model 🔥
+# NOVERA Chat - AI Chat Agent with Ollama
 
-## Overview
-
-This project demonstrates how to build a machine learning pipeline for predicting customer churn using a Gradient Boosting Classifier. It leverages GitHub Actions for automation and Continuous Machine Learning (CML) for tracking metrics and results directly in GitHub.
-
-![Github Action and CML Workflow](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*hoDCvcyvwWVW2Xjx6QRQXQ.jpeg)
-*Image Source: [Medium](https://medium.com/)*
-
-## Table of Contents
-
-- [Features](#features)
-- [Technologies Used](#technologies-used)
-- [Getting Started](#getting-started)
-- [Workflow Overview](#workflow-overview)
-- [How to Use](#how-to-use)
-- [Results](#results)
-- [Contributing](#contributing)
-- [License](#license)
+A luxury-themed AI chat agent built with Next.js and Ollama. Features a stunning full-screen background with glassmorphism UI, model selection, and streaming responses.
 
 ## Features
 
-- **Data Processing:** Efficient loading and preprocessing of data.
-- **Model Training:** Uses Gradient Boosting for churn prediction.
-- **Model Evaluation:** Confusion matrix and ROC curve visualization.
-- **CI/CD Integration:** Automates model training and evaluation using GitHub Actions.
-- **CML Integration:** Generates reports of model metrics and plots.
+- Full-screen luxury interior background with glassmorphism chat UI
+- Model selector to switch between any Ollama model
+- Streaming responses with typing animation
+- Markdown rendering for AI responses (code blocks, lists, etc.)
+- Responsive design for mobile and desktop
+- NOVERA-inspired typography and animations
 
-<img src="https://github.com/Abonia1/Github-Action-for-ML/blob/main/actions.png">
+## Prerequisites
 
-## Technologies Used
+- [Docker](https://docs.docker.com/get-docker/) installed and running
+- [Node.js](https://nodejs.org/) 18+ (for local development)
 
-- Python
-- Scikit-learn
-- Pandas
-- Matplotlib
-- GitHub Actions
-- Continuous Machine Learning (CML)
+## Quick Start
 
-## Getting Started
-
-### Prerequisites
-
-To run this project, ensure you have:
-
-- Python 3.6 or higher
-- Git
-- Access to GitHub for hosting the repository
-
-### Clone the Repository
+### 1. Start Ollama with Docker
 
 ```bash
-git clone https://github.com/Abonia1/Github-Action-for-ML
-cd Github-Action-for-ML
+docker compose up -d
 ```
 
-### Install Dependencies
-
-Make sure you have `requirements.txt` in the repository with necessary libraries. Install them using:
+Or manually:
 
 ```bash
-pip install -r requirements.txt
+docker run -d --name ollama -p 11434:11434 ollama/ollama
 ```
 
-## Workflow Overview
+### 2. Pull a model
 
-This project utilizes GitHub Actions to automate the training and evaluation of the churn prediction model. The workflow triggers on pushes and pull requests to the `main` branch.
+```bash
+docker exec ollama ollama pull llama3.2
+```
 
-### GitHub Actions Configuration
+You can pull multiple models:
 
-The `.github/workflows/main.yml` file defines the workflow. Key steps include:
+```bash
+docker exec ollama ollama pull mistral
+docker exec ollama ollama pull codellama
+docker exec ollama ollama pull phi3
+```
 
-1. **Checkout Repository:** Retrieves the code from the repository.
-2. **Install Packages:** Installs required Python packages.
-3. **Format Code:** Automatically formats Python scripts using Black.
-4. **Train Model:** Runs the `train.py` script to train the model.
-5. **Evaluate Model:** Generates a report with metrics and plots, posting results in GitHub comments using CML.
+### 3. Install dependencies and run
 
-### CML Integration
+```bash
+npm install
+npm run dev
+```
 
-CML (Continuous Machine Learning) is used to create dynamic reports that include model performance metrics and visualizations. 
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## How to Use
+### 4. Select a model and start chatting
 
-1. **Update the Dataset:** Place your dataset (`Churn_Modelling.csv`) in the root directory of the project.
-2. **Push Changes:** Commit and push changes to the `main` branch to trigger the GitHub Actions workflow.
-3. **Review Results:** After the workflow completes, check the GitHub Actions tab for logs and results.
+Use the model dropdown in the header to select from your available Ollama models.
 
-## Results
+## Environment Variables
 
-Upon successful execution of the workflow, you will find:
-- **Model Metrics:** Accuracy and F1 Score.
-- **Visualizations:** Confusion matrix and ROC curve plots.
-- **Comments in PRs:** CML will post the metrics report in GitHub comments for easy review.
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `OLLAMA_URL` | `http://localhost:11434` | URL of the Ollama API server |
 
-## 🤝Contributing
+## Deployment
 
-Contributions are welcome! Please submit a pull request or open an issue for any improvements or bug fixes.
+### Vercel
 
-## 📜License
+The app can be deployed to Vercel. Set the `OLLAMA_URL` environment variable to point to your Ollama server (must be publicly accessible).
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+```bash
+npx vercel --prod
+```
+
+Note: For the AI chat to work in production, you need an Ollama instance accessible from the internet. Consider using a cloud VM or tunnel service.
+
+## Tech Stack
+
+- **Next.js 14** - React framework with App Router
+- **Tailwind CSS** - Utility-first styling
+- **Ollama** - Local LLM inference
+- **Docker** - Container for Ollama
+- **react-markdown** - Markdown rendering for AI responses
